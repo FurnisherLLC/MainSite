@@ -31,6 +31,28 @@ const { title, description } = Astro.props;
       gtag('js', new Date());
       gtag('config', 'G-SJ68278JC1');
     </script>
+
+    <!-- gtag events -->
+    <script is:inline>
+      (function () {
+        function gaEvent(name, params) {
+          if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+        }
+        document.addEventListener("click", function (e) {
+          var el = e.target;
+          var a = el && el.closest ? el.closest("a") : null;
+          if (!a) return;
+          var href = a.getAttribute("href") || "";
+          if (href.indexOf("tel:") === 0) gaEvent("phone_click", { link_url: href });
+          else if (href.indexOf("mailto:") === 0) gaEvent("email_click", { link_url: href });
+          else if (href.indexOf("google.com/maps") !== -1 || href.indexOf("maps.app.goo.gl") !== -1) gaEvent("directions_click", { link_url: href });
+        }, true);
+        document.addEventListener("submit", function (e) {
+          var f = e.target;
+          if (f && f.tagName === "FORM") gaEvent("generate_lead", { form_id: f.id || f.getAttribute("action") || "form" });
+        }, true);
+      })();
+    </script>
 </head>
   <body>
     <Nav />
